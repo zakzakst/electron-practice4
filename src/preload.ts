@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { ClipboardHistory } from './types/clipboardHistory';
+import { ClipboardHistoryItem } from './main/startClipboardMonitor';
 
 contextBridge.exposeInMainWorld('ipc', {
   // ipcSample: () => {
@@ -12,4 +13,22 @@ contextBridge.exposeInMainWorld('ipc', {
     ipcRenderer.invoke('history:save', histories),
 
   writeClipboard: (text: string) => ipcRenderer.invoke('clipboard:write', text),
+
+  getClipboardHistory: () => ipcRenderer.invoke('clipboard-history:get'),
+
+  onClipboardHistoryNew: (callback: (item: ClipboardHistoryItem) => void) => {
+    const listener = (
+      _event: Electron.IpcRendererEvent,
+      item: ClipboardHistoryItem,
+    ) => {
+      callback(item);
+    };
+
+    ipcRenderer.on('clipboard-history:new', listener);
+
+    // 購読解除用の関数
+    return () => {
+      ipcRenderer.removeListener('clipboard-history:new', listener);
+    };
+  },
 });

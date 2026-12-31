@@ -4,6 +4,10 @@ import started from 'electron-squirrel-startup';
 import { ipcMainInit } from './main/ipcs';
 import { registerShortcuts } from './main/registerShortcuts';
 import { createApplicationMenu } from './main/createApplicationMenu';
+import {
+  startClipboardMonitor,
+  stopClipboardMonitor,
+} from './main/startClipboardMonitor';
 
 if (started) {
   app.quit();
@@ -79,6 +83,7 @@ app.whenReady().then(() => {
   createTray(mainWindow);
   registerShortcuts(mainWindow);
   createApplicationMenu(mainWindow);
+  startClipboardMonitor();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -89,6 +94,7 @@ app.whenReady().then(() => {
 
 app.on('will-quit', () => {
   globalShortcut.unregisterAll();
+  stopClipboardMonitor();
 });
 
 app.on('window-all-closed', () => {

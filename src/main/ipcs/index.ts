@@ -3,6 +3,7 @@ import { ipcMain } from 'electron';
 import { ClipboardHistory } from '@/types/clipboardHistory';
 import { getHistories, saveHistories } from './history';
 import { writeClipboard } from './clipboard';
+import { getClipboardHistory } from '../startClipboardMonitor';
 
 export const ipcMainInit = () => {
   // ipcMain.handle('ipc-sample', ipcSample);
@@ -20,5 +21,9 @@ export const ipcMainInit = () => {
 
   ipcMain.handle('clipboard:write', async (_event, text: string) => {
     return await writeClipboard(text);
+  });
+
+  ipcMain.handle('clipboard-history:get', async () => {
+    return await getClipboardHistory();
   });
 };
