@@ -10,12 +10,20 @@ export const HomePage = () => {
     }
   };
 
+  const handleClickHistory = () => {
+    console.log("handleClickHistory");
+  };
+
+  const handleClickEdit = () => {
+    console.log("handleClickEdit");
+  };
+
   return (
     <>
       <HistoryList
         histories={[]}
-        onClickHistory={() => {}}
-        onClickEdit={() => {}}
+        onClickHistory={handleClickHistory}
+        onClickEdit={handleClickEdit}
       />
       <Button onClick={handleIpcSample}>IPC SAMPLE</Button>
 

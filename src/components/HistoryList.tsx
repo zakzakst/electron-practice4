@@ -1,4 +1,5 @@
 import { ClipboardHistory } from "@/types/clipboardHistory";
+import { Button } from "./ui/button";
 
 type Props = {
   histories: ClipboardHistory[];
@@ -18,7 +19,15 @@ export const HistoryList = ({
   return (
     <div>
       {histories.map((history) => (
-        <div>{history}</div>
+        <div>
+          <p>{history}</p>
+          <div>
+            <Button onClick={() => onClickHistory(history)}>
+              クリップボードにコピー
+            </Button>
+            <Button onClick={() => onClickEdit(history)}>編集</Button>
+          </div>
+        </div>
       ))}
     </div>
   );
