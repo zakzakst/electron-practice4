@@ -23,6 +23,13 @@ export const HomePage = () => {
     console.log('handleClickEdit');
   };
 
+  const handleClickDelete = async (history: ClipboardHistory) => {
+    const newHistories = histories.filter((h) => h != history);
+    await window.ipc.saveHistories(newHistories);
+    setHistories(newHistories);
+    alert('履歴を削除しました');
+  };
+
   const handleAddHistories = async () => {
     const newHistories = [...histories, inputText];
     await window.ipc.saveHistories(newHistories);
@@ -37,6 +44,7 @@ export const HomePage = () => {
         histories={histories}
         onClickHistory={handleClickHistory}
         onClickEdit={handleClickEdit}
+        onClickDelete={handleClickDelete}
       />
 
       <div>

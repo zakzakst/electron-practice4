@@ -13,7 +13,7 @@ export const getHistories = async (): Promise<ClipboardHistory[]> => {
     return JSON.parse(data);
   } catch {
     // ファイルが存在しない場合は空の配列を返す
-    return ['test'];
+    return [];
   }
 };
 
