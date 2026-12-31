@@ -20,16 +20,17 @@ export const HistoryList = ({
   return (
     <div className="border">
       {histories.map((history) => (
-        <div className="grid grid-cols-[1fr_max-content_max-content] items-center px-2 py-1">
+        <div
+          key={history}
+          className="grid grid-cols-[1fr_max-content_max-content] gap-1 items-center px-2 py-1"
+        >
           <p>{history}</p>
-          <div>
-            <Button onClick={() => onClickHistory(history)}>
-              <Copy className="w-4 h-4" />
-            </Button>
-            <Button onClick={() => onClickEdit(history)}>
-              <SquarePen className="w-4 h-4" />
-            </Button>
-          </div>
+          <Button onClick={() => onClickHistory(history)}>
+            <Copy className="w-4 h-4" />
+          </Button>
+          <Button onClick={() => onClickEdit(history)}>
+            <SquarePen className="w-4 h-4" />
+          </Button>
         </div>
       ))}
     </div>
