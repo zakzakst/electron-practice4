@@ -1,6 +1,6 @@
 ## やりたい
 
-- lintの対象にshadcn関連のファイルを含めない
+- electron-store使ってみる
 
 ## 参考
 
