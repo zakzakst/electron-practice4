@@ -1,5 +1,6 @@
-import { ClipboardHistory } from "@/types/clipboardHistory";
-import { Button } from "./ui/button";
+import { ClipboardHistory } from '@/types/clipboardHistory';
+import { Button } from './ui/button';
+import { Copy, SquarePen } from 'lucide-react';
 
 type Props = {
   histories: ClipboardHistory[];
@@ -17,15 +18,17 @@ export const HistoryList = ({
   }
 
   return (
-    <div>
+    <div className="border">
       {histories.map((history) => (
-        <div>
+        <div className="grid grid-cols-[1fr_max-content_max-content] items-center px-2 py-1">
           <p>{history}</p>
           <div>
             <Button onClick={() => onClickHistory(history)}>
-              クリップボードにコピー
+              <Copy className="w-4 h-4" />
             </Button>
-            <Button onClick={() => onClickEdit(history)}>編集</Button>
+            <Button onClick={() => onClickEdit(history)}>
+              <SquarePen className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       ))}
