@@ -4,6 +4,8 @@ import { ClipboardHistory } from '@/types/clipboardHistory';
 import { getHistories, saveHistories } from './history';
 import { writeClipboard } from './clipboard';
 import { getClipboardHistory } from '../startClipboardMonitor';
+import { getUserSettings, setUserSettings } from '../userSettings';
+import type { UserSettings } from '@/types/userSettings';
 
 export const ipcMainInit = () => {
   // ipcMain.handle('ipc-sample', ipcSample);
@@ -26,4 +28,15 @@ export const ipcMainInit = () => {
   ipcMain.handle('clipboard-history:get', async () => {
     return await getClipboardHistory();
   });
+
+  ipcMain.handle('user-settings:get', async () => {
+    return await getUserSettings();
+  });
+
+  ipcMain.handle(
+    'user-settings:set',
+    async (_event, settings: UserSettings) => {
+      return await setUserSettings(settings);
+    },
+  );
 };

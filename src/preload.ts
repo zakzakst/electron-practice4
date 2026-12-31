@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { ClipboardHistory } from './types/clipboardHistory';
 import { ClipboardHistoryItem } from './main/startClipboardMonitor';
+import type { UserSettings } from '@/types/userSettings';
 
 contextBridge.exposeInMainWorld('ipc', {
   // ipcSample: () => {
@@ -31,4 +32,9 @@ contextBridge.exposeInMainWorld('ipc', {
       ipcRenderer.removeListener('clipboard-history:new', listener);
     };
   },
+
+  getUserSettings: () => ipcRenderer.invoke('user-settings:get'),
+
+  setUserSettings: (settings: UserSettings) =>
+    ipcRenderer.invoke('user-settings:set', settings),
 });

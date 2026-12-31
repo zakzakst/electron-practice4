@@ -49,6 +49,7 @@ export const HomePage = () => {
       />
 
       <div>
+        <Link to="/settings">設定</Link>
         <Link to="/other">OTHER</Link>
       </div>
 
