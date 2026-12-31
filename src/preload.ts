@@ -10,4 +10,6 @@ contextBridge.exposeInMainWorld('ipc', {
 
   saveHistories: (histories: ClipboardHistory[]) =>
     ipcRenderer.invoke('history:save', histories),
+
+  writeClipboard: (text: string) => ipcRenderer.invoke('clipboard:write', text),
 });

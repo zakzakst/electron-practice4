@@ -15,8 +15,9 @@ export const HomePage = () => {
     });
   }, []);
 
-  const handleClickHistory = () => {
-    console.log('handleClickHistory');
+  const handleClickHistory = async (history: ClipboardHistory) => {
+    await window.ipc.writeClipboard(history);
+    alert('クリップボードにコピーしました');
   };
 
   const handleClickEdit = () => {
