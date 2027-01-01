@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react';
-import type { UserSettings } from '@/types/userSettings';
+// import type { UserSettings } from "@/types/userSettings";
 import { Button } from '@/components/ui/button';
+import { useUserSettings } from '@/contexts/userSettingsContext';
 
 export const SettingsPage = () => {
-  const [settings, setSettings] = useState<UserSettings>();
+  // const [settings, setSettings] = useState<UserSettings>();
+  const { settings, getUserSettings, setUserSettings } = useUserSettings();
 
   useEffect(() => {
-    const initSettings = async () => {
-      const data = await window.ipc.getUserSettings();
-      setSettings(data);
-    };
-    initSettings();
+    // const initSettings = async () => {
+    //   const data = await window.ipc.getUserSettings();
+    //   setSettings(data);
+    // };
+    // initSettings();
+    getUserSettings();
   }, []);
 
   const handleUpdateSettings = async (name: string) => {
     const newSettings = { name };
-    await window.ipc.setUserSettings(newSettings);
-    setSettings(newSettings);
+    // await window.ipc.setUserSettings(newSettings);
+    // setSettings(newSettings);
+    await setUserSettings(newSettings);
     alert('設定を更新しました');
   };
 
